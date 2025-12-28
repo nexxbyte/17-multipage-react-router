@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Layout from "./pages/Layout";
 import ErrorPage from "./pages/ErrorPage";
+import ProductDetail from "./pages/ProductDetail";
 
 const router = createBrowserRouter([
 	{
@@ -10,8 +11,9 @@ const router = createBrowserRouter([
 		element: <Layout />,
 		errorElement: <ErrorPage />,
 		children: [
-			{ path: "/", element: <Home /> },
-			{ path: "/products", element: <Products /> },
+			{ index: true, element: <Home /> }, // alternative to path: ""
+			{ path: "products", element: <Products /> },
+			{ path: "products/:productId", element: <ProductDetail /> },
 		],
 	},
 ]);
